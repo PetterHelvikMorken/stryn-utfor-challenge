@@ -1,0 +1,16 @@
+{
+  "name": "stryn-utfor-challenge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stryn utfor-challenge – nettleserspill. Kildekode i src/, bygges til én selvstendig index.html.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:debug": "node build.mjs --debug",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
