@@ -1,10 +1,11 @@
-<!doctype html><html lang="no"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Stryn utfor-challenge</title><style>*{box-sizing:border-box}body{margin:0;background:#b9dff1;color:#173c50;font-family:system-ui,Arial;overflow:hidden}canvas{display:block;touch-action:none}#hud{z-index:4;position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;gap:8px;pointer-events:none;font-weight:800;text-shadow:0 1px white}#hud span{background:#ffffffd9;padding:9px 12px;border-radius:14px}#panel{z-index:5;position:fixed;inset:0;background:linear-gradient(150deg,#d8f4ffed,#e9f8ffed);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}#card{background:white;border-radius:24px;padding:22px;max-width:470px;width:100%;box-shadow:0 18px 50px #2c638055;text-align:center}h1{margin:4px 0;font-size:clamp(25px,7vw,38px)}p{line-height:1.4}select,button{font:inherit;border-radius:12px;padding:12px;width:100%;margin:7px 0;border:2px solid #a4cedc;background:white;color:#163e51}button{background:#116f91;color:white;font-weight:800;border:0;cursor:pointer}button:active{transform:scale(.98)}small{display:block;color:#426579}#result{font-size:22px;font-weight:800}#error{color:#ad2734}#steer{z-index:4;position:fixed;bottom:20px;left:16px;right:16px;display:none;justify-content:space-between;pointer-events:none}#steer button{pointer-events:auto;width:78px;height:68px;border-radius:20px;background:#116f91bb;font-size:30px;touch-action:none}#hint{z-index:4;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#ffffffd9;padding:8px;border-radius:10px;display:none;font-size:12px;pointer-events:none;white-space:nowrap}@media(min-width:700px){#steer{display:none!important}}#kristianBubble{position:fixed;z-index:8;left:50%;top:42%;transform:translate(-50%,-100%);width:min(78vw,340px);padding:17px 19px;background:#fffef5;color:#163b4c;border:3px solid #244b5b;border-radius:24px;box-shadow:0 8px 25px #153d5077;font-weight:850;font-size:clamp(16px,4.3vw,23px);line-height:1.25;text-align:center;display:none;pointer-events:none}#kristianBubble:after{content:'';position:absolute;bottom:-18px;left:48%;border-width:18px 14px 0;border-style:solid;border-color:#244b5b transparent transparent}#kristianHome{position:fixed;z-index:9;left:50%;bottom:10%;transform:translateX(-50%);width:min(76vw,280px);display:none;background:#fff;color:#13516d;border:2px solid #13516d}#kristianReplay{position:fixed;z-index:9;left:50%;bottom:18%;transform:translateX(-50%);width:min(76vw,280px);display:none;box-shadow:0 8px 22px #1238}</style></head><body><div id="kristianBubble" role="status">«Jeg falt med vilje for å unngå å krasje i barna!»</div><button id="kristianReplay">PRØV IGJEN</button><button id="kristianHome">VELG EN ANNEN SKILØPER</button><div id="hud"><span id="who"></span><span id="distance"></span></div><div id="steer"><button id="left" aria-label="Steer left">◀</button><button id="right" aria-label="Steer right">▶</button></div><div id="hint">Dra for å styre · eller bruk ◀ ▶</div><div id="panel"><div id="card"><h1>🎿 Stryn utfor-challenge</h1><div id="result"></div><label for="character">Velg din skiløper</label><select id="character"><option value="0">Petter · Voksen</option><option value="1">Kristina · Voksen</option><option value="2">Olai · Barn</option><option value="3">Ebba · Barn</option><option value="4">Henny · Barn</option><option value="5">Kåre · Voksen</option><option value="6">Lisa · Voksen</option><option value="7">Oskar · Barn</option><option value="8">Astrid · Barn</option><option value="9">Gustav · Barn</option><option value="10">Solveig · Voksen</option><option value="11">Kristian · Voksen</option><option value="12">Vilje · Barn</option><option value="13">Hedvig · Barn</option><option value="14">Martine · Barn</option><option value="15">Malene · Voksen</option><option value="16">Peter · Voksen</option><option value="17">Sigurd · Barn</option><option value="18">Ada · Barn</option><option value="19">Oline · Barn</option><option value="20">Birte · Voksen</option><option value="21">Tilde · Voksen</option><option value="22">Tore · Voksen</option><option value="23">Mette · Voksen</option></select><p id="instructions">Hold deg i skøytedelen av løypen, unngå å krasje i barna som går i klassisksporet og kom deg i mål raskest mulig.</p><button id="start">START Å GÅ PÅ SKI</button><small>Mobil: Dra fingeren mot venstre eller høyre, eller bruk pilknappene.<br>Datamaskin: Bruk piltastene ← → eller A/D.</small><p id="error"></p><noscript><p style="color:#a4262c">For å spille må filen åpnes i Safari eller Edge med JavaScript aktivert. Forhåndsvisning i e-post støtter ikke spillet.</p></noscript></div></div><script>
+<!doctype html><html lang="no"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Stryn utfor-challenge</title><style>*{box-sizing:border-box}body{margin:0;background:#b9dff1;color:#173c50;font-family:system-ui,Arial;overflow:hidden}canvas{display:block;touch-action:none}#hud{z-index:4;position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;gap:8px;pointer-events:none;font-weight:800;text-shadow:0 1px white}#hud span{background:#ffffffd9;padding:9px 12px;border-radius:14px}#panel{z-index:5;position:fixed;inset:0;background:linear-gradient(150deg,#d8f4ffed,#e9f8ffed);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}#card{background:white;border-radius:24px;padding:22px;max-width:470px;width:100%;box-shadow:0 18px 50px #2c638055;text-align:center}h1{margin:4px 0;font-size:clamp(25px,7vw,38px)}p{line-height:1.4}select,button{font:inherit;border-radius:12px;padding:12px;width:100%;margin:7px 0;border:2px solid #a4cedc;background:white;color:#163e51}button{background:#116f91;color:white;font-weight:800;border:0;cursor:pointer}button:active{transform:scale(.98)}small{display:block;color:#426579}#result{font-size:22px;font-weight:800}#error{color:#ad2734}#steer{z-index:4;position:fixed;bottom:20px;left:16px;right:16px;display:none;justify-content:space-between;pointer-events:none}#steer button{pointer-events:auto;width:78px;height:68px;border-radius:20px;background:#116f91bb;font-size:30px;touch-action:none}#hint{z-index:4;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#ffffffd9;padding:8px;border-radius:10px;display:none;font-size:12px;pointer-events:none;white-space:nowrap}@media(min-width:700px){#steer{display:none!important}}#kristianBubble{position:fixed;z-index:8;left:50%;top:42%;transform:translate(-50%,-100%);width:min(78vw,340px);padding:17px 19px;background:#fffef5;color:#163b4c;border:3px solid #244b5b;border-radius:24px;box-shadow:0 8px 25px #153d5077;font-weight:850;font-size:clamp(16px,4.3vw,23px);line-height:1.25;text-align:center;display:none;pointer-events:none}#kristianBubble:after{content:'';position:absolute;bottom:-18px;left:48%;border-width:18px 14px 0;border-style:solid;border-color:#244b5b transparent transparent}#kristianHome{position:fixed;z-index:9;left:50%;bottom:10%;transform:translateX(-50%);width:min(76vw,280px);display:none;background:#fff;color:#13516d;border:2px solid #13516d}#kristianReplay{position:fixed;z-index:9;left:50%;bottom:18%;transform:translateX(-50%);width:min(76vw,280px);display:none;box-shadow:0 8px 22px #1238}</style></head><body><div id="kristianBubble" role="status">«Jeg falt med vilje for å unngå å krasje i barna!»</div><button id="kristianReplay">PRØV IGJEN</button><button id="kristianHome">VELG EN ANNEN SKILØPER</button><div id="hud"><span id="who"></span><span id="distance"></span></div><div id="steer"><button id="left" aria-label="Steer left">◀</button><button id="right" aria-label="Steer right">▶</button></div><div id="hint">Dra for å styre · eller bruk ◀ ▶</div><div id="panel"><div id="card"><h1>🎿 Stryn utfor-challenge</h1><div id="result"></div><label for="character">Velg din skiløper</label><select id="character"><option value="0">Petter · Voksen</option><option value="1">Kristina · Voksen</option><option value="2">Olai · Barn</option><option value="3">Ebba · Barn</option><option value="4">Henny · Barn</option><option value="5">Kåre · Voksen</option><option value="6">Lisa · Voksen</option><option value="7">Oskar · Barn</option><option value="8">Astrid · Barn</option><option value="9">Gustav · Barn</option><option value="10">Solveig · Voksen</option><option value="11">Kristian · Voksen</option><option value="12">Vilje · Barn</option><option value="13">Hedvig · Barn</option><option value="14">Martine · Barn</option><option value="15">Malene · Voksen</option><option value="16">Peter · Voksen</option><option value="17">Sigurd · Barn</option><option value="18">Ada · Barn</option><option value="19">Oline · Barn</option><option value="20">Birte · Voksen</option><option value="21">Tilde · Voksen</option><option value="22">Tore · Voksen</option><option value="23">Mette · Voksen</option></select><p id="instructions">Følg svingene i høy fart! Hold deg i skøytedelen, unngå barna i klassisksporet og kom raskest mulig i mål. Løssnø og skrensing bremser deg.</p><button id="start">START Å GÅ PÅ SKI</button><small>Mobil: Dra fingeren mot venstre eller høyre, eller bruk pilknappene.<br>Datamaskin: Bruk piltastene ← → eller A/D.</small><p id="error"></p><noscript><p style="color:#a4262c">For å spille må filen åpnes i Safari eller Edge med JavaScript aktivert. Forhåndsvisning i e-post støtter ikke spillet.</p></noscript></div></div><script>
 (()=>{'use strict';
 const roster=[['Petter','dark blond',0,1],['Kristina','dark blond',0,1],['Olai','blond',10,1],['Ebba','blond',7,1],['Henny','blond',2,1],['Kåre','dark',0,1.1],['Lisa','dark blond',0,1.1],['Oskar','dark blond',12,1.1],['Astrid','dark',9,1.1],['Gustav','blond',5,1.1],['Solveig','blond',0,1.1],['Kristian','black',0,1.1],['Vilje','blond',6,1],['Hedvig','dark',4,1],['Martine','dark',1,1],['Malene','dark blond',0,1],['Peter','blond',0,1],['Sigurd','blond',7,1],['Ada','blond',5,1],['Oline','blond',1,1],['Birte','blond',0,1],['Tilde','blond',0,1],['Tore','grey',0,1],['Mette','grey',0,1]];
 const $=id=>document.getElementById(id),sel=$('character');if(!sel.options.length)roster.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c[0]+' · '+(c[2]?'Barn':'Voksen');sel.appendChild(o)});
 const canvas=document.createElement('canvas');document.body.insertBefore(canvas,document.body.firstChild);const ctx=canvas.getContext('2d');let W=0,H=0,scale=1;function resize(){W=innerWidth;H=innerHeight;scale=Math.min(W/480,H/720);canvas.width=Math.round(W*Math.min(devicePixelRatio,2));canvas.height=Math.round(H*Math.min(devicePixelRatio,2));canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}addEventListener('resize',resize);resize();
-const LENGTH=900,colors=['#ec5e61','#24a4a1','#f2ae3f','#6c75cc','#c764a5','#68a85d'];let wobbleStart=-1;let running=false,chosen,progress=0,px=1.5,vx=0,input=0,elapsed=0,last=0,fall=0,cause='',fallAt=Infinity,kids=[],hindringer=[],fartsfaktor=1,treffTid=0,drag=null,camLean=0,particles=[];
-function bend(z){return 2.5*Math.sin(z/95)+1.15*Math.sin(z/43)}function hill(z){return -.24*z-1.8*Math.sin(z/78)-.75*Math.sin(z/31)}function rand(n){return (Math.sin(n*127.1+13.7)*43758.5453)%1}function height(c){return (c[2]?(.43+Math.min(c[2],12)*.038):1)*c[3]}
+const LENGTH=900,colors=['#ec5e61','#24a4a1','#f2ae3f','#6c75cc','#c764a5','#68a85d'];let fallEntrySpeed=20;let worldX=0,speed=20,bestTime=Infinity,offTrack=false;let wobbleStart=-1;let running=false,chosen,progress=0,px=1.5,vx=0,input=0,elapsed=0,last=0,fall=0,cause='',fallAt=Infinity,kids=[],hindringer=[],fartsfaktor=1,treffTid=0,drag=null,camLean=0,particles=[];
+// Sammenhengende S-kurver med roligere start og flere skarpe svingkombinasjoner.
+function bend(z){let a=Math.max(0,Math.min(1,(z-38)/70));a=a*a*(3-2*a);return a*(8*Math.sin(z/48)+5*Math.sin(z/95+1.4)+2.5*Math.sin(z/27));}function hill(z){return -.24*z-1.8*Math.sin(z/78)-.75*Math.sin(z/31)}function rand(n){return (Math.sin(n*127.1+13.7)*43758.5453)%1}function height(c){return (c[2]?(.43+Math.min(c[2],12)*.038):1)*c[3]}
 function project(x,y,z){let dz=z-progress+11;if(dz<=.2)return null;let xx=x-(bend(progress)+px)+camLean*.25, yy=y-(hill(progress)+5.7);let focal=Math.min(W*1.0,H*.8);let k=focal/dz;return [W*.5+xx*k,H*.52-yy*k,k]}
 // Egen, innebygd WebGL-renderer for verdensgeometri. Ingen nettverksavhengigheter.
 const gpuCanvas=document.createElement('canvas');gpuCanvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';canvas.after(gpuCanvas);gpuCanvas.width=canvas.width;gpuCanvas.height=canvas.height;addEventListener('resize',()=>{gpuCanvas.width=canvas.width;gpuCanvas.height=canvas.height});
@@ -19,7 +20,7 @@ function line(points,color,width){if(points.length<2)return;for(let i=0;i<points
 function rect3(x,y,z,w,h,d,color){let a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],c=[x+w/2,y+h,z-d/2],e=[x-w/2,y+h,z-d/2];poly([a,b,c,e],color);poly([b,[x+w/2,y,z+d/2],[x+w/2,y+h,z+d/2],c],shade(color,.83));poly([e,c,[x+w/2,y+h,z+d/2],[x-w/2,y+h,z+d/2]],shade(color,1.15))}
 function shade(hex,f){let n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(c=>Math.max(0,Math.min(255,Math.round(c*f))).toString(16).padStart(2,'0')).join('')}
 function disk(x,y,z,r,color){let pts=[];for(let i=0;i<13;i++){let a=i*Math.PI*2/12;pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r,z])}poly(pts,color)}
-function flushGPU(){if(!gl)return;let dpr=gpuCanvas.width/W;gl.viewport(0,0,gpuCanvas.width,gpuCanvas.height);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(gpuProgram);gl.uniform3f(locCam,bend(progress)+px-camLean*.25,hill(progress)+5.7,progress-11);gl.uniform2f(locSize,W,H);gl.uniform1f(locFocal,Math.min(W*1.0,H*.8));gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(locPos);gl.enableVertexAttribArray(locCol);gl.vertexAttribPointer(locPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locCol,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,vertices.length/6);vertices.length=0}
+function flushGPU(){if(!gl)return;let dpr=gpuCanvas.width/W;gl.viewport(0,0,gpuCanvas.width,gpuCanvas.height);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(gpuProgram);gl.uniform3f(locCam,worldX-camLean*.25,hill(progress)+5.7,progress-11);gl.uniform2f(locSize,W,H);gl.uniform1f(locFocal,Math.min(W*1.0,H*.8));gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(locPos);gl.enableVertexAttribArray(locCol);gl.vertexAttribPointer(locPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locCol,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,vertices.length/6);vertices.length=0}
 // Avrundede 3D-kropper med bevegelige ledd. Bruker samme WebGL/Canvas-renderer.
 function ellipsoid(x,y,z,rx,ry,rz,color){
  const rings=7,sides=12;
@@ -46,27 +47,64 @@ function skier(c,x,z,up=false,dramatic=0){
  if(up&&z-progress>75)return;
  let h=height(c),y=hill(z)+.11,coat=colors[roster.indexOf(c)%6];
  let hair={'blond':'#e8c66d','dark blond':'#9b7845','dark':'#382a25','black':'#191d26','grey':'#a6aab1'}[c[1]];
+ // Egen sittende modell etter at farten har stoppet: aldri tilbake til stående posisjon.
+ if(dramatic> (c[0]==='Kristian'?4.25:2.95)){
+   const settle=Math.min(1,Math.max(0,(dramatic-(c[0]==='Kristian'?4.25:2.95))/.65));
+   const S=(a,b,d=0)=>[x+a*h,y+b*h,z+d*h];
+   const pelvis=S(0,.27,0),chest=S(0,.70,-.13),neck=S(0,1.01,-.16),head=S(0,1.26,-.18);
+   // Hofter i snøen, rygg lent litt bakover og knær trukket opp.
+   ellipsoid(pelvis[0],pelvis[1],pelvis[2],.32*h,.21*h,.27*h,'#283e59');
+   limb(pelvis,chest,.28*h,.30*h,coat);
+   ellipsoid(chest[0],chest[1],chest[2],.35*h,.37*h,.25*h,coat);
+   limb(chest,neck,.15*h,.12*h,coat);
+   for(let side of [-1,1]){
+     const hip=S(side*.19,.30,-.06),knee=S(side*.23,.49,-.55),foot=S(side*.25,.14,-1.03);
+     limb(hip,knee,.16*h,.14*h,'#283e59');limb(knee,foot,.13*h,.11*h,'#26384d');
+     ellipsoid(foot[0],foot[1],foot[2],.14*h,.12*h,.19*h,'#253746');
+     // Skiene ligger utover i snøen, ikke under en stående figur.
+     rect3(foot[0],y+.025*h,foot[2]-.18*h,.13*h,.04*h,1.35*h,side<0?'#d94b40':'#cc3d35');
+     const shoulder=S(side*.35,.86,-.11),elbow=S(side*.54,.49,.11),hand=S(side*.65,.12,.25);
+     limb(shoulder,elbow,.14*h,.11*h,coat);limb(elbow,hand,.11*h,.08*h,coat);
+     ellipsoid(hand[0],hand[1],hand[2],.12*h,.10*h,.12*h,'#23374d');
+   }
+   ellipsoid(head[0],head[1],head[2],.265*h,.30*h,.25*h,'#e9b995');
+   ellipsoid(head[0],head[1]+.20*h,head[2]+.02*h,.27*h,.15*h,.255*h,hair);
+   ellipsoid(head[0],head[1]+.10*h,head[2]+.20*h,.24*h,.18*h,.065*h,hair);
+   // Blir sittende etter at rullingen er avsluttet.
+   return;
+ }
  // Hele figuren roteres som én sammenhengende kropp ved fall.
  // Vanlig kollisjon: sideveis velt. Kristian: forlengs salto, rulling og landing.
  const t=dramatic||0, kristian=dramatic>0&&c[0]==='Kristian';
- const phase=Math.min(1,t/(kristian?1.65:.72));
- const angle=phase*(kristian?(Math.PI*2.65):Math.PI*.49);
+ // Fall: miste balansen, treffe snøen, rulle i fart, bremse, sette seg opp.
+ const impact=kristian?1.05:.65, rollingEnd=kristian?4.25:2.95;
+ const seated=t>rollingEnd;
+ const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+ const tip=smooth(t/impact);
+ const rolling=Math.max(0,t-impact);
+ const rollAngle=tip*Math.PI*.49+(t>impact?Math.min(1,rolling/(rollingEnd-impact))*(kristian?Math.PI*6:Math.PI*2):0);
+ const pitchAngle=kristian?tip*Math.PI*.72+Math.max(0,Math.min(1,rolling/(rollingEnd-impact)))*Math.PI*4:tip*.35;
+ const sit=smooth((t-rollingEnd)/.85);
  const P=(a,b,d=0)=>{
    if(!t)return [x+a*h,y+b*h,z+d*h];
    let q=b-.88,aa=a,bb=q,dd=d;
-   if(kristian){
-     // Fremoverrotasjon, deretter rulling over siden.
-     bb=q*Math.cos(angle)-d*Math.sin(angle);
-     dd=q*Math.sin(angle)+d*Math.cos(angle);
-     let sideAngle=Math.max(0,phase-.44)*Math.PI*1.55;
-     aa=a*Math.cos(sideAngle)-bb*Math.sin(sideAngle);
-     bb=a*Math.sin(sideAngle)+bb*Math.cos(sideAngle);
-   }else{
-     aa=a*Math.cos(angle)-q*Math.sin(angle);
-     bb=a*Math.sin(angle)+q*Math.cos(angle);
+   if(seated){
+     // Sittende: hofter i snøen, overkropp opp og bein foran.
+     const hip=.36;
+     const upright=[a, b-.88, d];
+     const lying=[a*Math.cos(rollAngle)-q*Math.sin(rollAngle),a*Math.sin(rollAngle)+q*Math.cos(rollAngle),d];
+     aa=lying[0]*(1-sit)+upright[0]*sit;
+     bb=lying[1]*(1-sit)+upright[1]*sit;
+     dd=lying[2]*(1-sit)+upright[2]*sit;
+     if(b<.55){dd-=sit*(.55-b)*1.15;bb-=sit*(.55-b)*.32}
+     return [x+aa*h,y+(hip+bb)*h,z+dd*h];
    }
-   // Kroppens tyngdepunkt senkes til snøen, uten at hodet løsner.
-   let center=kristian?(1.12-.42*phase):(.94-.43*phase);
+   // Hele kroppen roterer samlet; hodet er festet til halsen.
+   let bb1=q*Math.cos(pitchAngle)-d*Math.sin(pitchAngle);
+   dd=q*Math.sin(pitchAngle)+d*Math.cos(pitchAngle);
+   aa=a*Math.cos(rollAngle)-bb1*Math.sin(rollAngle);
+   bb=a*Math.sin(rollAngle)+bb1*Math.cos(rollAngle);
+   let center=1.0-.62*tip;
    return [x+aa*h,y+(center+bb)*h,z+dd*h];
  };
  let step=up?Math.sin(elapsed*7+z*.08)*.20:Math.sin(elapsed*4)*.055;
@@ -91,7 +129,7 @@ function skier(c,x,z,up=false,dramatic=0){
  limb(P(0,1.55,-.235),P(0,.89,-.235),.014*h,.012*h,'#dce6e7');
  limb(P(-.24,1.18,-.22),P(-.10,1.18,-.24),.013*h,.013*h,shade(coat,.62));
  limb(P(.10,1.18,-.24),P(.24,1.18,-.22),.013*h,.013*h,shade(coat,.62));
- ellipsoid(torso[0],y+1.0*h,torso[2],.28*h,.13*h,.21*h,shade(coat,.72));
+ ellipsoid(torso[0],P(0,1,0)[1],torso[2],.28*h,.13*h,.21*h,shade(coat,.72));
  ellipsoid(neck[0],neck[1],neck[2],.16*h,.12*h,.17*h,'#dce3e5');
  // Refleksstripe over skuldrene
  limb(P(-.31,1.46,-.13),P(.31,1.46,-.13),.022*h,.022*h,'#e3e9e4');
@@ -105,7 +143,6 @@ function skier(c,x,z,up=false,dramatic=0){
   limb(hand,P(side*.64,.20,up?side*step*1.6:-.28),.024*h,.018*h,'#66747c');
  }
  let head=P(roll*.17,1.89,-.18);
- if(dramatic){head=P(Math.sin(dramatic*9)*.52,1.2+Math.abs(Math.sin(dramatic*8))*.6,0)}
  ellipsoid(head[0],head[1],head[2],.265*h,.30*h,.25*h,'#e9b995');
  ellipsoid(head[0],head[1]+.205*h,head[2]+.018*h,.27*h,.15*h,.255*h,hair);
  // Hår langs bakhodet, øre og en diskret luekant
@@ -138,25 +175,47 @@ mountains(progress*.0005,H*.48,H*.23,'#a4beca');mountains(1.5+progress*.0008,H*.
 let sun=ctx.createRadialGradient(W*.78,H*.15,1,W*.78,H*.15,W*.33);sun.addColorStop(0,'#fffdf5a0');sun.addColorStop(1,'#fffdf500');ctx.fillStyle=sun;ctx.fillRect(0,0,W,H);
 let far=Math.min(LENGTH,progress+145);for(let z=far;z>progress-5;z-=5){let z0=Math.max(progress-5,z-5),x=bend(z),x0=bend(z0),y=hill(z),y0=hill(z0);poly([[-90,y-.15,z],[90,y-.15,z],[90,y0-.15,z0],[-90,y0-.15,z0]],'#edf7fb');poly([[x-4.5,y,z],[x+4.5,y,z],[x0+4.5,y0,z0],[x0-4.5,y0,z0]],Math.floor(z/10)%2?'#e4f0f5':'#e9f4f8');poly([[x-4.1,y+.025,z],[x-2.55,y+.025,z],[x0-2.55,y0+.025,z0],[x0-4.1,y0+.025,z0]],'#c7dce7');for(let o of [-3.75,-3.07])line([[x+o,y+.04,z],[x0+o,y0+.04,z0]],'#89b2ca',.075)}
 // Korte tverrstriper og piler gir farts- og helningsfølelse.
-for(let z=Math.floor(far/28)*28;z>progress+12;z-=28){
- let cx=bend(z),yy=hill(z)+.06;
- poly([[cx+.35,yy,z-1.2],[cx+1.25,yy,z-1.2],[cx+.8,yy,z+.9]],'#b5d9e6');
-}
 for(let z=Math.floor(far/12)*12;z>progress-6;z-=12){for(let side of [-1,1])tree(bend(z)+side*(7+Math.abs(rand(z+side))*5),z)}
 // snøreflekser og ujevne skispor
 for(let z=Math.floor(far/9)*9;z>progress;z-=9){let x=bend(z),y=hill(z);for(let i=0;i<3;i++){let o=-1.5+i*1.7+rand(z+i)*.22;line([[x+o,y+.018,z],[x+o+.25,y+.018,z+1.5]],'#ffffff',.022)}}
 for(let h of hindringer){if(h.z>progress-4&&h.z<far)tegnHindring(h)}
 for(let p of particles){if(p.z>progress-6&&p.z<far)disk(p.x,p.y,p.z,.045,'#ffffff')}for(let k of kids){if(k.z>progress-4&&k.z<far)skier(k.c,bend(k.z)-3.35,k.z,true)}if(progress+110>LENGTH-12){let z=LENGTH-12,y=hill(z),x=bend(z);for(let s of [-1,1])rect3(x+s*4.4,y,z,.18,4,.18,'#e44d52');rect3(x,y+4,z,9,.65,.2,'#f8cb47')}
 skier(chosen,bend(progress)+px,progress,false,fall);flushGPU();}
-function start(){$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';chosen=roster[+sel.value];running=true;wobbleStart=-1;progress=0;px=1.3;vx=0;elapsed=0;fall=0;cause='';input=0;fallAt=chosen[0]==='Kristian'?5+Math.random()*13:Infinity;camLean=0;particles=[];fartsfaktor=1;treffTid=0;hindringer=[];
-if(chosen[0]!=='Kristian'){for(let z=90;z<LENGTH-45;z+=36+Math.random()*20){hindringer.push({z,x:-1.7+Math.random()*5.5,type:Math.floor(Math.random()*3),truffet:false})}}
+function start(){$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';chosen=roster[+sel.value];running=true;wobbleStart=-1;progress=0;px=1.3;worldX=bend(0)+px;speed=20;offTrack=false;vx=0;elapsed=0;fall=0;fallEntrySpeed=20;cause='';input=0;fallAt=chosen[0]==='Kristian'?5+Math.random()*13:Infinity;camLean=0;particles=[];fartsfaktor=1;treffTid=0;hindringer=[];
+if(chosen[0]!=='Kristian'){for(let z=125;z<LENGTH-45;z+=36+Math.random()*20){hindringer.push({z,x:-1.7+Math.random()*5.5,type:Math.floor(Math.random()*3),truffet:false})}}
 kids=[];let childList=roster.filter(c=>c[2]);for(let z=65;z<LENGTH-25;z+=32)kids.push({z,c:childList[Math.floor(Math.random()*childList.length)],speed:1.5+Math.random()*.8});$('panel').style.display='none';$('hud').style.display='flex';$('steer').style.display='flex';$('hint').style.display='block';$('who').textContent=chosen[0];last=performance.now();requestAnimationFrame(loop)}
-function end(msg,win){running=false;$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';$('panel').style.display='flex';$('hud').style.display='none';$('steer').style.display='none';$('hint').style.display='none';$('result').textContent=(win?'🏆 ':'❌ MISLYKKET · ')+msg;$('start').textContent='PRØV IGJEN'}
-function loop(now){let dt=Math.min((now-last)/1000,.04);last=now;if(!running)return;elapsed+=dt;if(!fall){let adult=!chosen[2],steer=adult?3.5:5;vx+=(input*steer-vx)*Math.min(1,dt*5);px=Math.max(-4.05,Math.min(4.05,px+vx*dt+(wobbleStart>=0?Math.sin(elapsed*10)*dt*.85:0)));camLean+=(vx-camLean)*Math.min(1,dt*2.5);fartsfaktor+=(1-fartsfaktor)*Math.min(1,dt*.43);
-progress+=(19+Math.min(13,elapsed*.42))*fartsfaktor*dt;
-for(let h of hindringer){if(!h.truffet&&Math.abs(h.z-progress)<1.3&&Math.abs(px-h.x)<.9){h.truffet=true;fartsfaktor=Math.max(.28,fartsfaktor*.36);treffTid=elapsed;particleBurst(px,progress)}}
-for(let k of kids){k.z-=k.speed*dt;if(Math.abs(k.z-progress)<1.3&&Math.abs(px+3.35)<(adult?.85:.53)){cause='collision';fall=.001;particleBurst(px,progress)}}if(chosen[0]==='Kristian'&&elapsed>=fallAt&&wobbleStart<0){wobbleStart=elapsed}if(wobbleStart>=0&&elapsed-wobbleStart>6){cause='Kristian';fall=.001;particleBurst(px,progress)}if(progress>=LENGTH-12)end('Du kom deg i mål på '+elapsed.toFixed(1)+' sekunder!',true)}else{fall+=dt;if(cause==='Kristian'&&fall>2.35){$('kristianBubble').style.display='block';if(fall>3.5){$('kristianReplay').style.display='block';$('kristianHome').style.display='block'}}else if(cause!=='Kristian'&&fall>2.25)end('Du krasjet i et barn!',false)}for(let p of particles){p.t+=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.vy-=9.8*dt}particles=particles.filter(p=>p.t<1.3&&p.y>hill(p.z));
-$('distance').textContent=Math.max(0,Math.round(LENGTH-12-progress))+' m til mål · '+Math.round(Math.atan2(hill(progress)-hill(progress+5),5)*180/Math.PI)+'° nedover'+(fartsfaktor<.8?' · Bremset!':'');render();if(running)requestAnimationFrame(loop)}
-$('start').addEventListener('click',start);$('kristianReplay').addEventListener('click',start);$('kristianHome').addEventListener('click',()=>{running=false;fall=0;wobbleStart=-1;$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';$('panel').style.display='flex';$('hud').style.display='none';$('steer').style.display='none';$('hint').style.display='none';$('result').textContent='';$('start').textContent='START Å GÅ PÅ SKI';});for(let [id,v] of [['left',-1],['right',1]]){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);input=v});b.addEventListener('pointerup',()=>input=0);b.addEventListener('pointercancel',()=>input=0)}addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){input=-1;e.preventDefault()}if(['ArrowRight','d','D'].includes(e.key)){input=1;e.preventDefault()}});addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))input=0});canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag!==null){input=Math.max(-1,Math.min(1,(e.clientX-drag)/35));drag=e.clientX}});canvas.addEventListener('pointerup',()=>{drag=null;input=0});$('instructions').textContent='Hold deg i skøytedelen av løypen, unngå å krasje i barna som går i klassisksporet og kom deg i mål raskest mulig.';document.querySelector('small').innerHTML='Mobil: Dra fingeren mot venstre eller høyre, eller bruk pilknappene.<br>Datamaskin: Bruk piltastene ← → eller A/D.';
+function end(msg,win){if(win){try{let key='stryn-v15-best-'+chosen[0];let old=Number(localStorage.getItem(key))||Infinity;if(elapsed<old){localStorage.setItem(key,elapsed.toFixed(2));msg+=' · NY PERSONLIG REKORD!'}else msg+=' · Personlig rekord: '+old.toFixed(2)+' s'}catch(e){}}running=false;$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';$('panel').style.display='flex';$('hud').style.display='none';$('steer').style.display='none';$('hint').style.display='none';$('result').textContent=(win?'🏆 ':'❌ MISLYKKET · ')+msg;$('start').textContent='PRØV IGJEN'}
+function loop(now){let dt=Math.min((now-last)/1000,.04);last=now;if(!running)return;elapsed+=dt;if(!fall){let adult=!chosen[2],steer=adult?16:20;
+ // Ski glir videre i verdenskoordinater: løypen svinger, spilleren må styre etter.
+ vx+=(input*steer-vx)*Math.min(1,dt*(adult?3.1:4.2));
+ worldX+=vx*dt+(wobbleStart>=0?Math.sin(elapsed*10)*dt*.85:0);
+ px=worldX-bend(progress);if(chosen[0]==='Kristian'){worldX+=(bend(progress)-worldX+1.5)*Math.min(1,dt*1.7);px=worldX-bend(progress)}
+ camLean+=(vx-camLean)*Math.min(1,dt*2.5);
+ offTrack=Math.abs(px)>4.25;
+ let isKristian=chosen[0]==='Kristian';
+ // Skrensing i brå svinger og dyp snø bremser, men gir aldri fall.
+ let curvature=Math.abs(bend(progress+8)-2*bend(progress)+bend(progress-8))/64;
+ let drift=Math.abs(px);
+ let scrub=(Math.abs(input)*Math.abs(vx)*.016+curvature*speed*.13)*(adult?1:.65);
+ let target=isKristian?26:(offTrack?Math.max(7,14-2*Math.max(0,drift-4.25)):Math.max(24,47-scrub*15));
+ speed+=(target-speed)*Math.min(1,dt*(offTrack?2.2:.43));
+ if(!isKristian&&Math.abs(px)>3.3&&!offTrack)speed-=dt*(adult?1.7:1.1);
+ speed=Math.max(6,Math.min(48,speed));
+ fartsfaktor+=(1-fartsfaktor)*Math.min(1,dt*.43);
+ progress+=speed*fartsfaktor*dt;
+ px=worldX-bend(progress);
+ for(let h of hindringer){if(!h.truffet&&Math.abs(h.z-progress)<1.3&&Math.abs(px-h.x)<.9){h.truffet=true;fartsfaktor=Math.max(.3,fartsfaktor*.45);speed=Math.max(8,speed*.75);treffTid=elapsed;particleBurst(px,progress)}}
+for(let k of kids){k.z-=k.speed*dt;if(Math.abs(k.z-progress)<1.3&&Math.abs(px+3.35)<(adult?.85:.53)){cause='collision';fall=.001;fallEntrySpeed=Math.max(22,speed);particleBurst(px,progress)}}if(chosen[0]==='Kristian'&&elapsed>=fallAt&&wobbleStart<0){wobbleStart=elapsed}if(wobbleStart>=0&&elapsed-wobbleStart>6){cause='Kristian';fall=.001;fallEntrySpeed=Math.max(22,speed);particleBurst(px,progress)}if(progress>=LENGTH-12&&chosen[0]!=='Kristian')end('Du kom deg i mål på '+elapsed.toFixed(2)+' sekunder!',true)}else{
+ fall+=dt;
+ // Fortsetter å skli og rulle nedover mens farten gradvis avtar.
+ const stopAt=cause==='Kristian'?4.25:2.95;
+ if(fall<stopAt){const fraction=Math.max(0,1-fall/stopAt);speed=fallEntrySpeed*Math.pow(fraction,.72);progress+=speed*dt;worldX=bend(progress)+px;
+   if(Math.random()<.55)particleBurst(px,progress);
+ }else speed=0;
+ if(cause==='Kristian'&&fall>5.2){$('kristianBubble').style.display='block';if(fall>6.3){$('kristianReplay').style.display='block';$('kristianHome').style.display='block'}}
+ else if(cause!=='Kristian'&&fall>5.0)end('Du krasjet i et barn!',false)
+ }for(let p of particles){p.t+=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.vy-=9.8*dt}particles=particles.filter(p=>p.t<1.3&&p.y>hill(p.z));
+$('distance').textContent=Math.max(0,Math.round(LENGTH-12-progress))+' m til mål · '+Math.round(Math.atan2(hill(progress)-hill(progress+5),5)*180/Math.PI)+'° nedover · '+Math.round(speed*3.6)+' km/t · '+elapsed.toFixed(1)+' s'+(offTrack?' · LØSSNØ!':fartsfaktor<.8?' · Bremset!':'');render();if(running)requestAnimationFrame(loop)}
+$('start').addEventListener('click',start);$('kristianReplay').addEventListener('click',start);$('kristianHome').addEventListener('click',()=>{running=false;fall=0;wobbleStart=-1;$('kristianBubble').style.display='none';$('kristianReplay').style.display='none';$('kristianHome').style.display='none';$('panel').style.display='flex';$('hud').style.display='none';$('steer').style.display='none';$('hint').style.display='none';$('result').textContent='';$('start').textContent='START Å GÅ PÅ SKI';});for(let [id,v] of [['left',-1],['right',1]]){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);input=v});b.addEventListener('pointerup',()=>input=0);b.addEventListener('pointercancel',()=>input=0)}addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){input=-1;e.preventDefault()}if(['ArrowRight','d','D'].includes(e.key)){input=1;e.preventDefault()}});addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))input=0});canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag!==null){input=Math.max(-1,Math.min(1,(e.clientX-drag)/35));drag=e.clientX}});canvas.addEventListener('pointerup',()=>{drag=null;input=0});$('instructions').textContent='Følg svingene i høy fart! Hold deg i skøytedelen, unngå barna i klassisksporet og kom raskest mulig i mål. Løssnø og skrensing bremser deg.';document.querySelector('small').innerHTML='Mobil: Dra fingeren mot venstre eller høyre, eller bruk pilknappene.<br>Datamaskin: Bruk piltastene ← → eller A/D.';
 })();
 </script></body></html>
