@@ -1,1 +1,224 @@
-<!doctype html><html lang="no"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Stryn utfor-challenge</title><style>*{box-sizing:border-box}body{margin:0;background:#b9dff1;color:#173c50;font-family:system-ui,Arial;overflow:hidden}canvas{display:block;touch-action:none}#hud{z-index:4;position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;gap:8px;pointer-events:none;font-weight:800;text-shadow:0 1px white}#hud span{background:#ffffffd9;padding:9px 12px;border-radius:14px}#panel{z-index:5;position:fixed;inset:0;background:linear-gradient(150deg,#d8f4ffed,#e9f8ffed);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}#card{background:white;border-radius:24px;padding:22px;max-width:470px;width:100%;box-shadow:0 18px 50px #2c638055;text-align:center}h1{margin:4px 0;font-size:clamp(25px,7vw,38px)}p{line-height:1.4}select,button{font:inherit;border-radius:12px;padding:12px;width:100%;margin:7px 0;border:2px solid #a4cedc;background:white;color:#163e51}button{background:#116f91;color:white;font-weight:800;border:0;cursor:pointer}button:active{transform:scale(.98)}small{display:block;color:#426579}#result{font-size:22px;font-weight:800}#error{color:#ad2734}#steer{z-index:4;position:fixed;bottom:20px;left:16px;right:16px;display:none;justify-content:space-between;pointer-events:none}#steer button{pointer-events:auto;width:78px;height:68px;border-radius:20px;background:#116f91bb;font-size:30px;touch-action:none}#hint{z-index:4;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#ffffffd9;padding:8px;border-radius:10px;display:none;font-size:12px;pointer-events:none;white-space:nowrap}@media(min-width:700px){#steer{display:none!important}}#kristianBubble{position:fixed;z-index:8;left:50%;top:42%;transform:translate(-50%,-100%);width:min(78vw,340px);padding:17px 19px;background:#fffef5;color:#163b4c;border:3px solid #244b5b;border-radius:24px;box-shadow:0 8px 25px #153d5077;font-weight:850;font-size:clamp(16px,4.3vw,23px);line-height:1.25;text-align:center;display:none;pointer-events:none}#kristianBubble:after{content:'';position:absolute;bottom:-18px;left:48%;border-width:18px 14px 0;border-style:solid;border-color:#244b5b transparent transparent}#kristianHome{position:fixed;z-index:9;left:50%;bottom:10%;transform:translateX(-50%);width:min(76vw,280px);display:none;background:#fff;color:#13516d;border:2px solid #13516d}#kristianReplay{position:fixed;z-index:9;left:50%;bottom:18%;transform:translateX(-50%);width:min(76vw,280px);display:none;box-shadow:0 8px 22px #1238}</style></head><body><div id="kristianBubble" role="status">«Jeg falt med vilje for å unngå å krasje i barna!»</div><button id="kristianReplay">PRØV IGJEN</button><button id="kristianHome">VELG EN ANNEN SKILØPER</button><div id="hud"><span id="who"></span><span id="distance"></span></div><div id="steer"><button id="left" aria-label="Steer left">◀</button><button id="right" aria-label="Steer right">▶</button></div><div id="hint">Dra for å styre · eller bruk ◀ ▶</div><div id="panel"><div id="card"><h1>🎿 Stryn utfor-challenge</h1><div id="result"></div><label for="character">Velg din skiløper</label><select id="character"><option value="0">Petter · Voksen</option><option value="1">Kristina · Voksen</option><option value="2">Olai · Barn</option><option value="3">Ebba · Barn</option><option value="4">Henny · Barn</option><option value="5">Kåre · Voksen</option><option value="6">Lisa · Voksen</option><option value="7">Oskar · Barn</option><option value="8">Astrid · Barn</option><option value="9">Gustav · Barn</option><option value="10">Solveig · Voksen</option><option value="11">Kristian · Voksen</option><option value="12">Vilje · Barn</option><option value="13">Hedvig · Barn</option><option value="14">Martine · Barn</option><option value="15">Malene · Voksen</option><option value="16">Peter · Voksen</option><option value="17">Sigurd · Barn</option><option value="18">Ada · Barn</option><option value="19">Oline · Barn</option><option value="20">Birte · Voksen</option><option value="21">Tilde · Voksen</option><option value="22">Tore · Voksen</option><option value="23">Mette · Voksen</option></select><p id="instructions">Følg svingene i høy fart! Hold deg i skøytedelen, unngå barna i klassisksporet og kom raskest mulig i mål. Løssnø og skrensing bremser deg.</p><button id="start">START Å GÅ PÅ SKI</button><small>Mobil: Dra fingeren mot venstre eller høyre, eller bruk pilknappene.<br>Datamaskin: Bruk piltastene ← → eller A/D.</small><p id="error"></p><noscript><p style="color:#a4262c">For å spille må filen åpnes i Safari eller Edge med JavaScript aktivert. Forhåndsvisning i e-post støtter ikke spillet.</p></noscript></div></div><script>/* GAME_BUNDLE */</script></body></html>
+<!doctype html>
+<html lang="no">
+<head>
+  <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#103654">
+  <title>Stryn utfor-challenge</title>
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    :root {
+      --navy: #10253e;
+      --red: #e2381c;
+      --top: env(safe-area-inset-top, 0px);
+      --bottom: env(safe-area-inset-bottom, 0px);
+      --side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    }
+    body { margin: 0; overflow: hidden; background: #12436d; color: white; font-family: system-ui, sans-serif }
+    #scene, #panel { position: fixed; inset: 0 }
+    #scene { touch-action: none; user-select: none; background: linear-gradient(#12436d, #afcee0 38%, #e8f2fa 40%) }
+    canvas, #peaks { display: block; position: absolute; pointer-events: none; width: 100%; height: 100% }
+    #peaks { left: 50%; width: auto; max-width: none; transform-origin: 50% 75%; will-change: transform }
+    #panel {
+      --u: min(1vw, .52dvh);
+      --field: max(44px, 12.35 * var(--u));
+      display: flex; flex-direction: column; justify-content: space-between; overflow: auto;
+      padding: max(2.8dvh, var(--top)) max(6vw, var(--side)) max(2.55dvh, var(--bottom));
+      background: linear-gradient(to bottom, #00244247, transparent 21%, transparent 56%, #19345025 60%,
+        #203956b8 73%, #152c46e0 83%, #0c2038fa);
+    }
+    header { flex: none; width: calc(55 * var(--u)); filter: drop-shadow(0 2px 5px #0b284345) }
+    .location {
+      display: flex; align-items: center; gap: .78em; text-transform: uppercase; letter-spacing: .17em;
+      font-weight: 750; font-size: calc(2.78 * var(--u)); line-height: 1;
+    }
+    .flag { display: block; width: 1.76em; border-radius: .13em }
+    h1 { margin: calc(2.7 * var(--u)) 0 0 }
+    h1 svg { display: block; width: 100%; overflow: visible }
+    #actions { display: grid; gap: calc(var(--field) * .18) }
+    p { margin: 0 }
+    #instructions, #result {
+      font-size: max(13px, 3.68 * var(--u)); font-weight: 480; line-height: 1.34;
+      text-shadow: 0 1px 4px #06182d9c; margin-bottom: calc(var(--field) * .12); text-wrap: pretty;
+    }
+    #result strong { display: block; font-size: 1.32em; line-height: 1.2; margin-bottom: .22em }
+    .picker { position: relative; color: var(--navy) }
+    .picker svg { pointer-events: none; position: absolute; top: 50%; transform: translateY(-50%) }
+    #coat { width: calc(var(--field) * .52); left: calc(var(--field) * .34); color: var(--red) }
+    .chevron { right: calc(var(--field) * .36); width: calc(var(--field) * .34) }
+    select, button {
+      display: block; appearance: none; font: inherit; font-size: calc(var(--field) * .35); font-weight: 750;
+      border: 0; border-radius: calc(var(--field) * .2); width: 100%; height: var(--field); cursor: pointer;
+      box-shadow: 0 3px 12px #081d351a;
+    }
+    select { background: white; color: inherit; padding: 0 var(--field) 0 calc(var(--field) * 1.14) }
+    button {
+      display: flex; align-items: center; justify-content: center; color: white; background: var(--red);
+      gap: .85em; font-size: calc(var(--field) * .375); touch-action: manipulation;
+    }
+    button svg { width: 1.25em }
+    button:active { filter: brightness(.88) }
+    button:disabled { opacity: .64; cursor: progress }
+    :focus-visible { outline: 3px solid #77d8ff; outline-offset: 3px }
+    small { display: block; font-size: max(11px, 3.32 * var(--u)); font-weight: 500; text-align: center; margin-top: .17em }
+    .keys { display: none }
+    #error:empty { display: none }
+    #error, noscript { background: var(--navy); padding: .6em; border-radius: .5em }
+    @media (min-aspect-ratio: 1/1) {
+      #panel {
+        --u: min(.76vw, 1.02dvh, 8px);
+        --field: clamp(40px, 7.5dvh, 66px);
+        padding: max(5.4dvh, var(--top)) max(5.6vw, var(--side)) max(5.4dvh, var(--bottom));
+        background: linear-gradient(90deg, #081d36a6, #0b233c40 35%, transparent 60%),
+          linear-gradient(23deg, #071a32f5, #122a46ac 24%, transparent 52%);
+      }
+      #actions { width: min(40vw, 68dvh, 480px); min-width: min(43vw, 340px) }
+      #instructions, #result { font-size: clamp(13px, 2.37dvh, 21px) }
+      small { font-size: clamp(11px, 1.94dvh, 17px) }
+    }
+    @media (min-aspect-ratio: 1/1) and (max-height: 430px) {
+      #panel { padding-block: max(3.2dvh, var(--top)) max(3.2dvh, var(--bottom)) }
+      #actions { gap: 6px }
+      #instructions, #result { margin-bottom: 2px; line-height: 1.25 }
+    }
+    @media (pointer: fine), (pointer: none) and (min-width: 700px) {
+      .touch { display: none }
+      .keys { display: block }
+      #start:hover, #kristianReplay:hover { background: #f14322 }
+    }
+    #hud, #steer, #kristian { position: fixed; left: 0; right: 0; pointer-events: none; user-select: none }
+    #hud {
+      top: 0; padding: max(16px, var(--top)) max(5vw, var(--side)) 5vh;
+      background: linear-gradient(#051831b8, transparent); text-shadow: 0 2px 5px #102e4d66;
+      font-weight: 700; font-size: clamp(13px, 2.2vmin, 19px); font-variant-numeric: tabular-nums;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between }
+    #who { display: flex; align-items: center; gap: .6em }
+    #speed { font-size: 2.25em; line-height: 1.23; font-weight: 900; font-style: italic }
+    #clock { font-size: 1.15em }
+    .bar { height: 4px; border-radius: 4px; background: #ffffff70; margin-top: .72em; overflow: hidden }
+    #progress { background: #ff4627; height: 100%; transform-origin: left }
+    #notice {
+      margin: 1em auto 0; width: fit-content; background: var(--navy); color: white;
+      font-size: .94em; padding: .45em .95em; border-radius: .5em;
+    }
+    #notice:empty { display: none }
+    #steer {
+      bottom: max(2.8vh, var(--bottom)); padding: 0 max(4vw, var(--side));
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #steer button {
+      pointer-events: auto; touch-action: none; width: clamp(54px, 16vw, 82px); height: clamp(48px, 7.5vh, 72px);
+      background: #0e2844ad; border-radius: 16px;
+    }
+    #steer button:active { background: var(--red) }
+    #steer svg { width: 28px }
+    #hint {
+      font-size: clamp(12px, 1.8vmin, 16px); color: white; font-weight: 600;
+      background: #10253ece; padding: .55em .95em; border-radius: 2em; animation: fade 4s both;
+    }
+    @keyframes fade { 0%, 65% { opacity: 1 } 100% { opacity: 0 } }
+    @media (pointer: fine) and (min-width: 700px), (pointer: none) and (min-width: 700px) {
+      #steer { justify-content: center }
+      #steer button { display: none }
+    }
+    #kristian { inset: 0; display: flex; align-items: center; flex-direction: column; justify-content: end }
+    #kristianBubble {
+      position: absolute; bottom: 50%; width: min(78vw, 360px); padding: .95em; background: white;
+      color: var(--navy); border-radius: 1.15em; box-shadow: 0 8px 25px #153d5055; font-weight: 750;
+      font-size: clamp(16px, 4.3vmin, 22px); line-height: 1.25; text-align: center;
+    }
+    #kristianBubble::after {
+      content: ''; position: absolute; bottom: -16px; left: 48%; border-width: 18px 14px 0;
+      border-style: solid; border-color: white transparent transparent;
+    }
+    #replay {
+      --field: clamp(40px, 6.4vh, 54px);
+      display: grid; gap: 8px; width: min(86vw, 360px); pointer-events: auto; margin-bottom: max(2.5vh, var(--bottom));
+    }
+    #kristianHome { background: white; color: var(--navy); font-size: calc(var(--field) * .31) }
+    @media (max-height: 600px) {
+      #replay { grid-template-columns: 1fr 1.65fr; width: min(94vw, 450px) }
+    }
+  </style>
+</head>
+<body>
+  <div id="scene" aria-hidden="true">
+    <img id="peaks" alt="">
+    <canvas id="ground"></canvas>
+    <canvas id="world"></canvas>
+  </div>
+  <div id="hud" hidden>
+    <div class="row">
+      <span id="who"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true"><use href="#norway"/></svg><span id="name"></span></span>
+      <span id="clock"></span>
+    </div>
+    <div class="row">
+      <span><span id="speed"></span> km/t</span>
+      <span id="distance"></span>
+    </div>
+    <div class="bar"><div id="progress"></div></div>
+    <p id="notice"></p>
+  </div>
+  <div id="steer" hidden>
+    <button id="left" aria-label="Styr mot venstre"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg></button>
+    <div id="hint"><span class="touch">Dra for å styre</span><span class="keys">Styr med ← → eller A / D</span></div>
+    <button id="right" aria-label="Styr mot høyre"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg></button>
+  </div>
+  <div id="kristian" hidden>
+    <p id="kristianBubble" role="status">«Jeg falt med vilje for å unngå å krasje i barna!»</p>
+    <div id="replay" hidden>
+      <button id="kristianReplay">Prøv igjen</button>
+      <button id="kristianHome">Velg en annen skiløper</button>
+    </div>
+  </div>
+  <main id="panel">
+    <header>
+      <div class="location">
+        <svg class="flag" viewBox="0 0 22 16" aria-hidden="true">
+          <g id="norway">
+            <path fill="#ee1836" d="M0 0h22v16H0z"/>
+            <path stroke="#fff" stroke-width="4" d="M8 0v16M0 8h22"/>
+            <path stroke="#092f5e" stroke-width="2" d="M8 0v16M0 8h22"/>
+          </g>
+        </svg>Nordfjord · Norge
+      </div>
+      <h1 aria-label="Stryn utfor-challenge">
+        <svg viewBox="0 0 470 158" fill="white" aria-hidden="true">
+          <g transform="translate(21 2) skewX(-10)">
+            <path d="M80 29C68 25 58 23 46 23Q32 23 32 30C32 43 86 33 86 70Q86 108 36 108Q16 108 0 102V76Q18 83 37 83Q53 83 53 75C53 63 0 72 0 34Q0 -1 47 -1Q65 -1 80 4Z"/>
+            <path d="M88 1H181V25H151V106H118V25H88Z"/>
+            <path fill-rule="evenodd" d="M178 1H230Q271 1 271 35Q271 56 251 64L278 106H240L218 69H211V106H178ZM211 25V48H224Q239 48 239 36Q239 25 225 25Z"/>
+            <path d="M254 1H291L310 40L332 1H368L326 66V106H293V65Z"/>
+            <path d="M354 1H386L417 56V1H448V106H416L385 51V106H354Z"/>
+          </g>
+          <text x="32" y="155" transform="skewX(-10)" font-size="36" font-weight="900" textLength="371" lengthAdjust="spacingAndGlyphs">UTFOR-CHALLENGE</text>
+        </svg>
+      </h1>
+    </header>
+    <div id="actions">
+      <div id="result" role="status" hidden><strong id="outcome"></strong><span id="summary"></span></div>
+      <p id="instructions">Hold deg i skøytedelen og unngå barna i klassisksporet. Løssnø og skrensing bremser deg.</p>
+      <div class="picker">
+        <select id="character" aria-label="Velg din skiløper"></select>
+        <svg id="coat" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+          <path d="M14 3h12l2 4 7 3 5 23-7 2-4-15v17H11V20L7 35l-7-2 5-23 7-3z"/>
+          <path d="m12 7 8 5 8-5m-8 5v25" fill="none" stroke="white" stroke-width="1.7"/>
+        </svg>
+        <svg class="chevron" viewBox="0 0 26 16" aria-hidden="true"><path d="m2 2 11 11L24 2" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+      </div>
+      <button id="start" disabled>
+        <span id="startText">Start løpet</span>
+        <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 14h26M17 3l11 11-11 11" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>
+      </button>
+      <small class="touch">Dra med fingeren eller bruk pilknappene for å styre.</small>
+      <small class="keys">Bruk piltastene ← → eller A og D for å styre.</small>
+      <p id="error" role="alert"></p>
+      <noscript>Åpne filen i en nettleser med JavaScript aktivert for å spille.</noscript>
+    </div>
+  </main>
+  <script>/* GAME_BUNDLE */</script>
+</body>
+</html>
